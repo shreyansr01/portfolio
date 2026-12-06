@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal software engineering portfolio and project showcase — [shreyansr.vercel.app](https://shreyansr.vercel.app)
+Software engineering portfolio — [shreyansr.vercel.app](https://shreyansr.vercel.app)
 
 <img src="public/readme_home_page.png" width="100%" alt="Portfolio Preview" />
 
