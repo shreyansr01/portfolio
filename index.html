@@ -6,13 +6,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shreyan Sardar — Software Engineer</title>
   <meta name="description"
-    content="Portfolio of Shreyan Sardar, a software engineer and AI agent manager using backend foundations to direct agents to build and ship end-to-end. Open to remote startup roles." />
+    content="Software engineer and AI agent manager with a backend foundation in Python and Java, directing agents to build and ship apps end-to-end." />
+  <link rel="canonical" href="https://shreyansr.vercel.app/" />
+
+  <!-- Open Graph / X Link Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shreyansr.vercel.app/" />
+  <meta property="og:title" content="Shreyan Sardar — Software Engineer" />
+  <meta property="og:description"
+    content="Software engineer and AI agent manager with a backend foundation in Python and Java, directing agents to build and ship apps end-to-end." />
+  <meta property="og:image" content="https://shreyansr.vercel.app/android-chrome-512x512.png" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Shreyan Sardar — Software Engineer" />
+  <meta name="twitter:description"
+    content="Software engineer and AI agent manager with a backend foundation in Python and Java, directing agents to build and ship apps end-to-end." />
+  <meta name="twitter:image" content="https://shreyansr.vercel.app/android-chrome-512x512.png" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap"
     rel="stylesheet">
 
   <!-- Favicons -->
@@ -25,8 +40,7 @@
   <script>
     (function () {
       try {
-        var key = 'portfolio-theme';
-        var saved = localStorage.getItem(key) || localStorage.getItem('shreyandev-theme');
+        var saved = localStorage.getItem('portfolio-theme');
         var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
         if (saved === 'light' || (!saved && prefersLight)) {
           document.documentElement.classList.add('light');

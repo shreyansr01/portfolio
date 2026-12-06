@@ -2,141 +2,92 @@
   {
     "id": "7",
     "title": "Crate",
-    "description": "Inventory manager with live stock metrics, instant search, and quick restocking.",
+    "description": "FastAPI and PostgreSQL inventory manager with live stock alerts and restocking.",
     "image": "/inventory_home_page.png",
-    "category": "Showcase Project",
-    "tags": ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React"],
+    "tags": ["Python", "FastAPI", "SQLAlchemy", "Pydantic", "PostgreSQL", "React"],
     "liveUrl": null,
     "githubUrl": "https://github.com/shreyansr01/crate",
     "imageVariant": "landscape",
     "techDetails": {
-      "scope": "Transitioned from Java to Python backend engineering—applying FastAPI validation, PostgreSQL relational modeling, and centralized database session lifecycles.",
-      "architecture": "Python • FastAPI • SQLAlchemy • PostgreSQL • React",
-      "highlights": [
-        "REST API with Pydantic v2 schema validation and interactive Swagger UI docs",
-        "SQLAlchemy ORM data modeling in PostgreSQL with a centralized get_db session dependency, safe teardown, and startup auto-seeding",
-        "React dashboard with live inventory metrics, instant search, status filtering, and one-click restocking"
-      ]
-    }
-  },
-  {
-    "id": "5",
-    "title": "SpringMart",
-    "description": "Product catalog with multi-field search, pagination, and direct image streaming.",
-    "image": "/SpringMart_home_page.png",
-    "category": "Showcase Project",
-    "tags": ["Java", "Spring Boot", "Spring Data JPA", "H2", "Docker", "React"],
-    "liveUrl": "https://springmart.netlify.app/",
-    "githubUrl": "https://github.com/shreyansr01/spring-mart",
-    "imageVariant": "landscape",
-    "techDetails": {
-      "scope": "Built to create and containerize a full-stack Java application from scratch using Spring Boot, Spring Data JPA, and Docker.",
-      "architecture": "Java • Spring Boot • Spring Data JPA • H2 • Docker • React",
-      "highlights": [
-        "REST API with custom JPQL multi-field search, pagination, and startup auto-seeding in H2",
-        "Multipart product CRUD with validation and direct raw-byte image streaming from the database",
-        "Dockerized backend deployed on Render connected to a React client on Netlify"
-      ]
-    }
-  },
-  {
-    "id": "6",
-    "title": "Student Management System",
-    "description": "Console app for student records, flexible search, and SQL analytics.",
-    "image": "/StudentManagementSystem_home_page.png",
-    "category": "Showcase Project",
-    "tags": ["Java", "MySQL", "JDBC", "Maven"],
-    "liveUrl": null,
-    "githubUrl": "https://github.com/shreyansr01/student-management-system",
-    "imageVariant": "portrait",
-    "techDetails": {
-      "scope": "My first coding project—built to learn Java and MySQL, separating business logic from database operations with JDBC from scratch.",
-      "architecture": "Java • MySQL • JDBC • Maven",
-      "highlights": [
-        "Layered architecture separating console menus, business logic, and database operations",
-        "Parameterized JDBC queries using PreparedStatements to prevent SQL injection across all operations",
-        "SQL analytics queries calculating grade distributions, summary stats, and ranked top performers"
-      ]
+      "scope": "Built to learn Python backends after Java—pairing FastAPI validation and PostgreSQL with a centralized get_db session lifecycle."
     }
   },
   {
     "id": "1",
     "title": "wrkout",
-    "description": "Minimal PPL workout tracker for progressive overload.",
-    "image": "/wrkout_home_page.png",
-    "category": "Personal Tool",
+    "description": "Minimal Push-Pull-Legs tracker for fast logging and progressive overload.",
+    "image": "/wrkout_card.png",
     "tags": ["Next.js", "Supabase", "PostgreSQL", "TypeScript"],
     "liveUrl": "https://wrkout-tracker.vercel.app/",
     "githubUrl": "https://github.com/shreyansr01/wrkout",
     "imageVariant": "landscape",
     "techDetails": {
-      "scope": "Built when I first joined the gym while dealing with Class 1 obesity at 94 kg (207 lbs). Designed around a Push-Pull-Legs split to track progressive overload, and used daily to lose 30 kg (66 lbs) in 1 year.",
-      "architecture": "Next.js • Supabase (PostgreSQL) • TypeScript",
-      "highlights": [
-        "Fast set logging with inline steppers, one-tap saving, and audio/haptic feedback",
-        "Progressive overload tracking with automatic volume calculations and workout comparisons",
-        "Supabase Auth and PostgreSQL with Row Level Security (RLS)"
-      ]
+      "scope": "Started lifting at 94 kg (207 lbs) with Class 1 obesity and found gym apps bloated. Built this PPL tracker and used it daily to lose 30 kg (66 lbs) in 1 year."
+    }
+  },
+  {
+    "id": "5",
+    "title": "SpringMart",
+    "description": "Product catalog with multi-field search, pagination, and custom image uploads.",
+    "image": "/SpringMart_home_page.png",
+    "tags": ["Java", "Spring Boot", "JPA", "H2", "Docker", "React"],
+    "liveUrl": "https://springmart.netlify.app/",
+    "githubUrl": "https://github.com/shreyansr01/spring-mart",
+    "imageVariant": "landscape",
+    "techDetails": {
+      "scope": "Built to practice Spring Boot from scratch—handling custom JPA search, serving uploaded images straight from the database, and deploying with Docker."
     }
   },
   {
     "id": "2",
     "title": "Shreyan's Arc",
-    "description": "Interactive DSA roadmap and progress tracker with 37 curated problems across 8 core patterns.",
-    "image": "/Shreyan's-Arc_home_page.png",
-    "category": "Personal Tool",
+    "description": "Interactive DSA roadmap covering 37 problems across 8 core patterns.",
+    "image": "/shreyans_arc_card.png",
     "tags": ["React", "TypeScript", "Firebase"],
     "liveUrl": "https://shreyans-arc.vercel.app/",
     "githubUrl": "https://github.com/shreyansr01/shreyans-arc",
     "imageVariant": "landscape",
     "techDetails": {
-      "scope": "Built to cut out the repetitive LeetCode grind—distilling 37 high-yield problems across 8 core patterns into an interactive canvas.",
-      "architecture": "React • TypeScript • Firebase",
-      "highlights": [
-        "Interactive pan-and-zoom canvas to explore connected algorithmic patterns",
-        "Local storage persistence with optional Google Auth and Cloud Firestore multi-device sync",
-        "37 high-yield problems with direct practice links to LeetCode"
-      ]
+      "scope": "Built to skip aimless LeetCode grinding with a visual map of 37 high-yield problems across 8 patterns."
     }
   },
   {
     "id": "3",
     "title": "J-Void",
-    "description": "Distraction-free in-browser Java editor for practicing coding interview patterns.",
+    "description": "Distraction-free in-browser Java editor for practicing coding patterns.",
     "image": "/J-Void_home_page.png",
-    "category": "Personal Tool",
     "tags": ["React", "Monaco Editor"],
     "liveUrl": "https://j-void.vercel.app/",
     "githubUrl": "https://github.com/shreyansr01/j-void",
     "imageVariant": "landscape",
     "techDetails": {
-      "scope": "Built without LeetCode's UI clutter to write and review clean Java solutions alongside Shreyan's Arc.",
-      "architecture": "React • Monaco Editor",
-      "highlights": [
-        "Monaco code editor with custom warm themes, syntax highlighting, and Allman brace formatting",
-        "Interactive gutter bookmarks pinned to line numbers that stay synced during edits",
-        "37 curated problems paired directly with the Shreyan's Arc roadmap"
-      ]
+      "scope": "Wanted an even quieter space than LeetCode to write and bookmark clean Java solutions alongside Shreyan's Arc."
     }
   },
   {
     "id": "4",
     "title": "WealthWise",
-    "description": "Financial advisory platform with goal-based calculators, bilingual FAQs, and direct WhatsApp inquiries.",
+    "description": "Financial advisory site with goal calculators, bilingual FAQs, and WhatsApp routing.",
     "image": "/WealthWise_home_page.png",
-    "category": "Client Project",
     "tags": ["Next.js", "TypeScript", "Tailwind CSS", "Jest"],
     "liveUrl": "https://monotosh.vercel.app/",
     "githubUrl": "https://github.com/shreyansr01/wealth-wise",
     "imageVariant": "landscape",
     "techDetails": {
-      "scope": "Built for my father's advisory practice so clients can explore services and calculate financial goals before initial consultations.",
-      "architecture": "Next.js • TypeScript • Tailwind CSS • Jest",
-      "highlights": [
-        "Goal-based planning calculators for SIP, retirement, and education verified with Jest unit tests",
-        "Direct WhatsApp routing with pre-filled consultation requests and calculator projections",
-        "Bilingual FAQ in English and Bengali alongside service guides for mutual funds and insurance"
-      ]
+      "scope": "Built for my father's practice to reduce friction during client onboarding—letting prospects calculate financial goals, read English or Bengali FAQs, and message him on WhatsApp."
+    }
+  },
+  {
+    "id": "6",
+    "title": "Student Management System",
+    "description": "Java and MySQL CLI for student records, search, and grade analytics.",
+    "image": "/StudentManagementSystem_home_page.png",
+    "tags": ["Java", "MySQL", "JDBC", "Maven"],
+    "liveUrl": null,
+    "githubUrl": "https://github.com/shreyansr01/student-management-system",
+    "imageVariant": "portrait",
+    "techDetails": {
+      "scope": "My first coding project—built in plain Java and JDBC without frameworks to learn SQL queries and clean code separation."
     }
   }
 ]

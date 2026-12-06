@@ -3,16 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --background: 240 4% 4.9%;
+  --background: 30 6% 5%;
   --foreground: 40 10% 91%;
-  --muted: 30 5% 13%;
   --muted-foreground: 40 5% 58%;
-  --card: 30 6% 8%;
-  --card-foreground: 40 10% 91%;
-  --border: 36 5% 16%;
 
   /* Dark mode warm scale */
-  --warm-50: 247 246 244;
+  --warm-50: 247 245 240;
   --warm-100: 240 239 234;
   --warm-200: 232 231 228;
   --warm-300: 212 209 202;
@@ -22,26 +18,22 @@
   --warm-700: 74 72 68;
   --warm-800: 34 33 32;
   --warm-900: 21 20 19;
-  --warm-950: 12 12 13;
+  --warm-950: 14 13 12;
 
-  /* Dark mode accent flame (vivid Brave-orange) */
-  --accent-300: 255 160 133;
-  --accent-400: 255 110 74;
-  --accent-500: 251 84 43;
-  --accent-600: 217 60 20;
+  /* Dark mode accent (warm copper / vermilion) */
+  --accent-300: 246 154 126;
+  --accent-400: 238 112 76;
+  --accent-500: 224 90 54;
+  --accent-600: 196 68 34;
 }
 
 html.light, .light {
   --background: 43 27% 95.5%;
   --foreground: 24 10% 10%;
-  --muted: 40 15% 90%;
   --muted-foreground: 30 8% 45%;
-  --card: 40 22% 93%;
-  --card-foreground: 24 10% 10%;
-  --border: 35 12% 82%;
 
   /* Warm paper light scale */
-  --warm-50: 12 10 9;
+  --warm-50: 14 13 12;
   --warm-100: 28 25 23;
   --warm-200: 40 35 29;
   --warm-300: 61 55 46;
@@ -49,8 +41,8 @@ html.light, .light {
   --warm-500: 110 102 89;
   --warm-600: 140 130 117;
   --warm-700: 214 208 197;
-  --warm-800: 229 224 216;
-  --warm-900: 239 236 230;
+  --warm-800: 239 236 230;
+  --warm-900: 252 251 248;
   --warm-950: 247 245 240;
 
   /* Warm paper light accent (roasted rust / terracotta) */
@@ -86,10 +78,17 @@ html.light, .light {
     position: relative;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+  h1, h2 {
+    @apply font-display;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-optical-sizing: auto;
+  }
+
+  h3, h4, h5, h6 {
+    @apply font-sans;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   code, pre, kbd, samp {
