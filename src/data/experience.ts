@@ -55,9 +55,16 @@ export interface TechCategory {
   items: TechItem[];
 }
 
+export type TimelineSegment =
+  | string
+  | {
+      label: string;
+      projectId: string;
+    };
+
 export interface TimelineEntry {
   period: string;
-  description: string;
+  segments: TimelineSegment[];
 }
 
 export const techCategories: TechCategory[] = [
@@ -107,26 +114,35 @@ export const techCategories: TechCategory[] = [
   },
 ];
 
-const LINK_CLASS =
-  "text-warm-200 hover:text-emerald-400 transition-colors duration-200 underline decoration-warm-400/35 dark:decoration-white/25 hover:decoration-emerald-400 dark:hover:decoration-emerald-400 underline-offset-4 font-normal";
-
 export const timeline: TimelineEntry[] = [
   {
     period: "2026 - Present",
-    description:
+    segments: [
       "Studying computer science from first principles—tracing how data moves from light in undersea fiber cables up to networking protocols, backend architecture, and distributed systems.",
+    ],
   },
   {
     period: "2025 - 2026",
-    description: `Expanded from Java (<a href="#project-springmart" class="${LINK_CLASS}">SpringMart</a>) into Python and FastAPI (<a href="#project-crate" class="${LINK_CLASS}">Crate</a>) while studying system design and DevOps. Directed AI agents to build and ship 8 apps end-to-end (including this site), with 6 deployed.`,
+    segments: [
+      "Expanded from Java (",
+      { label: "SpringMart", projectId: "project-springmart" },
+      ") into Python and FastAPI (",
+      { label: "Crate", projectId: "project-crate" },
+      ") while studying system design and DevOps. Directed AI agents to build and ship 8 apps end-to-end (including this site), with 6 deployed.",
+    ],
   },
   {
     period: "2024 - 2025",
-    description: `Built <a href="#project-wrkout" class="${LINK_CLASS}">wrkout</a> to log workouts and track progressive overload, using it daily to lose 30 kg (66 lbs) in 1 year.`,
+    segments: [
+      "Built ",
+      { label: "wrkout", projectId: "project-wrkout" },
+      " to log workouts and track progressive overload, using it daily to lose 30 kg (66 lbs) in 1 year.",
+    ],
   },
   {
     period: "2021 - 2025",
-    description:
+    segments: [
       "Graduated with a B.Tech in Computer Science (8.3 CGPA). Used the Pareto (80/20) principle to focus on high-yield topics and cut exam prep in half, leaving more time to learn Java DSA patterns and solve 130+ LeetCode problems. And chill.",
+    ],
   },
 ];

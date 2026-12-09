@@ -1,6 +1,8 @@
 import { memo, type FC, useState, useEffect, useRef } from "react";
 import { ArrowUpRight, Github, BookOpen, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getProjectDomId } from "@/lib/scroll";
+import { useTransientFocus } from "@/lib/useTransientFocus";
 import { AnimatePresence, motion } from "framer-motion";
 
 export type ProjectTechDetails = {
@@ -39,43 +41,15 @@ const actionButtonClassName =
 
 export const ProjectCard: FC<ProjectCardProps> = memo(({ project, domId, featured = false }) => {
   const [showInfo, setShowInfo] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const focusTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const cardDomId = domId ?? `project-${project.title.toLowerCase().replace(/'s/g, "s").replace(/[^a-z0-9]+/g, "-")}`;
-
-  useEffect(() => {
-    const triggerFocus = () => {
-      setIsFocused(true);
-      if (focusTimeoutRef.current) clearTimeout(focusTimeoutRef.current);
-      focusTimeoutRef.current = setTimeout(() => {
-        setIsFocused(false);
-      }, 2200);
-    };
-
-    const handleFocusEvent = (e: Event) => {
-      const customEvent = e as CustomEvent<string>;
-      if (customEvent.detail === cardDomId) {
-        triggerFocus();
-      }
-    };
-
-    const checkHash = () => {
-      if (window.location.hash === `#${cardDomId}`) {
-        triggerFocus();
-      }
-    };
-
-    window.addEventListener("focus-project", handleFocusEvent);
-    window.addEventListener("hashchange", checkHash);
-
-    return () => {
-      window.removeEventListener("focus-project", handleFocusEvent);
-      window.removeEventListener("hashchange", checkHash);
-      if (focusTimeoutRef.current) clearTimeout(focusTimeoutRef.current);
-    };
-  }, [cardDomId]);
+  const cardDomId = domId ?? getProjectDomId(project.title);
+  const isFocused = useTransientFocus({
+    eventName: "focus-project",
+    matchDetail: cardDomId,
+    hash: `#${cardDomId}`,
+    durationMs: 2200,
+  });
 
   useEffect(() => {
     if (!showInfo) return;
@@ -206,7 +180,8 @@ export const ProjectCard: FC<ProjectCardProps> = memo(({ project, domId, feature
             isTerminalShot ? "object-contain rounded-md" : "object-cover object-top",
             isFocused ? "scale-[1.02]" : "group-hover:scale-[1.02]"
           )}
-          loading="lazy"
+          loading={featured ? "eager" : "lazy"}
+          decoding="async"
         />
       </div>
 

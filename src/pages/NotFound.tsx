@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
 const NotFound = () => {
@@ -18,12 +18,12 @@ const NotFound = () => {
         <p className="text-base sm:text-lg text-warm-400 mb-6 font-normal leading-relaxed">
           This page does not exist.
         </p>
-        <a
-          href="/"
+        <Link
+          to="/"
           className="inline-block px-5 py-2 rounded-full border border-warm-400/25 bg-warm-900 text-warm-200 text-xs font-mono font-medium hover:bg-warm-50 hover:text-warm-950 hover:border-warm-50 transition-colors duration-200"
         >
           Back home
-        </a>
+        </Link>
       </div>
     </div>
   );

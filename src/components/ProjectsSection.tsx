@@ -2,11 +2,8 @@ import { memo, type FC } from "react";
 import projectsData from "@/data/projects.json";
 import { ProjectCard, type Project } from "./ProjectCard";
 import { motion } from "framer-motion";
+import { getProjectDomId } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
-
-const getProjectDomId = (title: string) => {
-  return `project-${title.toLowerCase().replace(/'s/g, "s").replace(/[^a-z0-9]+/g, "-")}`;
-};
 
 export const ProjectsSection: FC = memo(() => {
   return (

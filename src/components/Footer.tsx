@@ -86,18 +86,21 @@ const Footer: FC = () => {
 
         {/* Unified Links Row */}
         <div className="flex flex-wrap justify-center gap-2">
-          {FOOTER_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-warm-400/25 bg-warm-900 text-warm-200 hover:bg-warm-50 hover:text-warm-950 hover:border-warm-50 transition-colors duration-200 text-xs font-mono font-medium tracking-wide"
-            >
-              <link.icon className="w-3.5 h-3.5 shrink-0 text-warm-400 group-hover:text-warm-950 transition-colors duration-200" />
-              <span>{link.name}</span>
-            </a>
-          ))}
+          {FOOTER_LINKS.map((link) => {
+            const isMailto = link.href.startsWith("mailto:");
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                target={isMailto ? undefined : "_blank"}
+                rel={isMailto ? undefined : "noopener noreferrer"}
+                className="group inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-warm-400/25 bg-warm-900 text-warm-200 hover:bg-warm-50 hover:text-warm-950 hover:border-warm-50 transition-colors duration-200 text-xs font-mono font-medium tracking-wide"
+              >
+                <link.icon className="w-3.5 h-3.5 shrink-0 text-warm-400 group-hover:text-warm-950 transition-colors duration-200" />
+                <span>{link.name}</span>
+              </a>
+            );
+          })}
         </div>
 
         {/* Quiet Location & Local Time */}
@@ -115,7 +118,7 @@ const Footer: FC = () => {
         <div className="absolute inset-x-0 top-0 h-8 sm:h-16 bg-gradient-to-b from-background to-transparent z-10" />
 
         <img
-          src="/calcutta-etching.png"
+          src="/calcutta-etching.webp"
           alt="Vintage Calcutta Riverfront Etching"
           loading="lazy"
           decoding="async"
@@ -123,7 +126,7 @@ const Footer: FC = () => {
         />
 
         <img
-          src="/calcutta-etching-dark.png"
+          src="/calcutta-etching-dark.webp"
           alt="Vintage Calcutta Riverfront Etching (Night)"
           loading="lazy"
           decoding="async"

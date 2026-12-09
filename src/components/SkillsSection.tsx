@@ -1,7 +1,8 @@
-import { memo, useEffect, useRef, useState, type FC } from "react";
+import { memo, type FC } from "react";
 import { motion } from "framer-motion";
 import { techCategories, type TechItem } from "@/data/experience";
 import { cn } from "@/lib/utils";
+import { useTransientFocus } from "@/lib/useTransientFocus";
 
 const TechPill: FC<{ item: TechItem }> = ({ item }) => {
   return (
@@ -65,24 +66,10 @@ const TechCard: FC<TechCardProps> = ({ category, index, isFocused = false }) => 
 };
 
 const SkillsSection: FC = () => {
-  const [isBackendFocused, setIsBackendFocused] = useState(false);
-  const focusTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    const triggerFocus = () => {
-      setIsBackendFocused(true);
-      if (focusTimeoutRef.current) clearTimeout(focusTimeoutRef.current);
-      focusTimeoutRef.current = setTimeout(() => {
-        setIsBackendFocused(false);
-      }, 2400);
-    };
-
-    window.addEventListener("focus-skills-backend", triggerFocus);
-    return () => {
-      window.removeEventListener("focus-skills-backend", triggerFocus);
-      if (focusTimeoutRef.current) clearTimeout(focusTimeoutRef.current);
-    };
-  }, []);
+  const isBackendFocused = useTransientFocus({
+    eventName: "focus-skills-backend",
+    durationMs: 2400,
+  });
 
   return (
     <section className="pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-visible" id="skills">

@@ -1,41 +1,19 @@
-import { memo, useRef, useState, useEffect, type FC } from "react";
+import { memo, type FC } from "react";
 import { motion } from "framer-motion";
 import { timeline } from "@/data/experience";
 import { cn } from "@/lib/utils";
 import { scrollToElement } from "@/lib/scroll";
+import { useTransientFocus } from "@/lib/useTransientFocus";
+
+const TIMELINE_LINK_CLASS =
+  "text-warm-200 hover:text-emerald-400 transition-colors duration-200 underline decoration-warm-400/35 dark:decoration-white/25 hover:decoration-emerald-400 dark:hover:decoration-emerald-400 underline-offset-4 font-normal";
 
 const JourneySection: FC = () => {
-  const [isPresentFocused, setIsPresentFocused] = useState(false);
-  const presentTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    const triggerPresentFocus = () => {
-      setIsPresentFocused(true);
-      if (presentTimeoutRef.current) clearTimeout(presentTimeoutRef.current);
-      presentTimeoutRef.current = setTimeout(() => {
-        setIsPresentFocused(false);
-      }, 2600);
-    };
-
-    const handleFocusEvent = () => {
-      triggerPresentFocus();
-    };
-
-    const checkHash = () => {
-      if (window.location.hash === "#journey") {
-        triggerPresentFocus();
-      }
-    };
-
-    window.addEventListener("focus-journey-present", handleFocusEvent);
-    window.addEventListener("hashchange", checkHash);
-
-    return () => {
-      window.removeEventListener("focus-journey-present", handleFocusEvent);
-      window.removeEventListener("hashchange", checkHash);
-      if (presentTimeoutRef.current) clearTimeout(presentTimeoutRef.current);
-    };
-  }, []);
+  const isPresentFocused = useTransientFocus({
+    eventName: "focus-journey-present",
+    hash: "#journey",
+    durationMs: 2600,
+  });
 
   return (
     <section className="pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden scroll-mt-16 sm:scroll-mt-20" id="journey">
@@ -113,18 +91,6 @@ const JourneySection: FC = () => {
                       viewport={{ once: true, margin: "-20px" }}
                       transition={{ duration: 0.3, ease: "easeOut" }}
                       className="relative max-w-[38rem]"
-                      onClick={(e) => {
-                        const anchor = (e.target as HTMLElement).closest("a");
-                        if (anchor) {
-                          const href = anchor.getAttribute("href");
-                          if (href && href.startsWith("#project-")) {
-                            e.preventDefault();
-                            const targetId = href.slice(1);
-                            scrollToElement(targetId);
-                            window.dispatchEvent(new CustomEvent("focus-project", { detail: targetId }));
-                          }
-                        }
-                      }}
                     >
                       {/* Non-shifting focus highlight halo (hugs text block, clear of timeline rail & node) */}
                       <div
@@ -151,8 +117,28 @@ const JourneySection: FC = () => {
                           "relative z-10 text-[15px] sm:text-base leading-[1.6] font-normal transition-colors duration-500 ease-out",
                           highlightPresent ? "text-warm-100" : "text-warm-300"
                         )}
-                        dangerouslySetInnerHTML={{ __html: item.description }}
-                      />
+                      >
+                        {item.segments.map((segment, segIndex) =>
+                          typeof segment === "string" ? (
+                            <span key={segIndex}>{segment}</span>
+                          ) : (
+                            <a
+                              key={segIndex}
+                              href={`#${segment.projectId}`}
+                              className={TIMELINE_LINK_CLASS}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                scrollToElement(segment.projectId);
+                                window.dispatchEvent(
+                                  new CustomEvent("focus-project", { detail: segment.projectId })
+                                );
+                              }}
+                            >
+                              {segment.label}
+                            </a>
+                          )
+                        )}
+                      </p>
                     </motion.div>
                   </div>
                 </div>

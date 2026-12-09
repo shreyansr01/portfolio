@@ -31,6 +31,12 @@ const Hero: FC = () => {
   };
 
   useEffect(() => {
+    return () => {
+      if (tooltipTimeoutRef.current) clearTimeout(tooltipTimeoutRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!isTooltipOpen) return;
 
     const handlePointerDown = (e: PointerEvent | TouchEvent) => {

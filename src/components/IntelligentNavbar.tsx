@@ -1,9 +1,9 @@
 import { useEffect, useState, useRef } from "react";
-import clsx from "clsx";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/lib/theme";
 import { scrollToElement } from "@/lib/scroll";
+import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "About", to: "#about" },
@@ -21,7 +21,10 @@ export default function IntelligentNavbar() {
   const mobileNavRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+
+    const updateNavState = () => {
+      rafId = null;
       setScrolled(window.scrollY > 10);
 
       const isAtBottom =
@@ -43,9 +46,19 @@ export default function IntelligentNavbar() {
 
       setActive(found);
     };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateNavState);
+      }
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateNavState();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -85,7 +98,7 @@ export default function IntelligentNavbar() {
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className={clsx(
+          className={cn(
             "hidden md:flex items-center gap-1.5 px-2.5 py-1.5 pointer-events-auto rounded-full transition-all duration-500",
             "backdrop-blur-3xl border border-warm-400/20 dark:border-white/10 backdrop-saturate-[180%]",
             scrolled
@@ -99,7 +112,7 @@ export default function IntelligentNavbar() {
               key={nav.label}
               href={nav.to}
               onClick={(e) => handleNavClick(e, nav.to)}
-              className={clsx(
+              className={cn(
                 "px-3 py-1.5 text-xs font-mono tracking-normal font-medium rounded-full transition-all duration-200",
                 active === nav.label
                   ? "text-warm-100 font-semibold"
@@ -145,7 +158,7 @@ export default function IntelligentNavbar() {
         {/* Mobile: Expanding pill with 1-tap theme toggle */}
         <nav
           ref={mobileNavRef}
-          className={clsx(
+          className={cn(
             "flex md:hidden flex-col w-full max-w-[260px] pointer-events-auto overflow-hidden",
             "backdrop-blur-3xl border border-warm-400/20 dark:border-white/10 backdrop-saturate-[180%] transition-[border-radius,background-color,box-shadow] duration-300",
             openMobile ? "rounded-[18px]" : "rounded-[24px]",
@@ -248,7 +261,7 @@ export default function IntelligentNavbar() {
                           <a
                             href={nav.to}
                             onClick={(e) => handleNavClick(e, nav.to)}
-                            className={clsx(
+                            className={cn(
                               "flex items-center px-3 py-1.5 rounded-xl text-xs font-mono tracking-normal font-medium transition-colors duration-150 active:scale-[0.98]",
                               isActive
                                 ? "text-warm-100 bg-warm-400/10 dark:bg-white/10 font-semibold"
