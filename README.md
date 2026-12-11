@@ -1,6 +1,8 @@
 # Portfolio
 
-Software engineering portfolio — [shreyansr.vercel.app](https://shreyansr.vercel.app)
+> **Software engineering portfolio.** Backend systems, shipped projects, and engineering journey.
+
+[![Live](https://img.shields.io/badge/Live-shreyansr.vercel.app-007ec6?style=flat-square)](https://shreyansr.vercel.app)
 
 <img src="docs/readme_home_page.png" width="100%" alt="Portfolio Preview" />
 
@@ -23,6 +25,6 @@ npm run dev
 
 Runs at `http://localhost:8080`. Scripts: `npm run build` · `npm run lint` · `npm run preview`.
 
----
+## Author
 
-**Shreyan Sardar** — [GitHub](https://github.com/shreyansr01) · [LinkedIn](https://www.linkedin.com/in/shreyansardar/) · [X](https://x.com/shreyansr01)
+**Shreyan Sardar** · [Portfolio](https://shreyansr.vercel.app) · [GitHub](https://github.com/shreyansr01) · [LinkedIn](https://www.linkedin.com/in/shreyansardar/)
