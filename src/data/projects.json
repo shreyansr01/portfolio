@@ -3,7 +3,7 @@
     "id": "7",
     "title": "Crate",
     "description": "FastAPI and PostgreSQL inventory manager with live stock alerts and restocking.",
-    "image": "/inventory_home_page.webp",
+    "image": "/crate_home_page.webp",
     "tags": ["Python", "FastAPI", "SQLAlchemy", "Pydantic", "PostgreSQL", "React"],
     "liveUrl": null,
     "githubUrl": "https://github.com/shreyansr01/crate",
