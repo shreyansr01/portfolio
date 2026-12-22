@@ -25,6 +25,6 @@ npm run dev
 
 Runs at `http://localhost:8080`. Scripts: `npm run build` · `npm run lint` · `npm run preview`.
 
-## Author
+---
 
-**Shreyan Sardar** · [Portfolio](https://shreyansr.vercel.app) · [GitHub](https://github.com/shreyansr01) · [LinkedIn](https://www.linkedin.com/in/shreyansardar/)
+Built by Shreyan Sardar: [Portfolio](https://shreyansr.vercel.app) | [GitHub](https://github.com/shreyansr01) | [LinkedIn](https://www.linkedin.com/in/shreyansardar/)
